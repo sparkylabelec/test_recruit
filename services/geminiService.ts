@@ -1,17 +1,26 @@
 
 import { GoogleGenAI, Type } from "@google/genai";
 
-const API_KEY = process.env.API_KEY || "";
+// 브라우저 환경에서 process.env가 없을 경우를 대비한 안전한 접근
+const getApiKey = () => {
+  try {
+    return (globalThis as any).process?.env?.API_KEY || "";
+  } catch {
+    return "";
+  }
+};
 
 export const generateSelfIntro = async (
   keyword: string, 
   userContext: string
 ): Promise<string> => {
-  if (!API_KEY) {
+  const apiKey = getApiKey();
+  
+  if (!apiKey) {
     throw new Error("API Key is missing. Please check your environment variables.");
   }
 
-  const ai = new GoogleGenAI({ apiKey: API_KEY });
+  const ai = new GoogleGenAI({ apiKey });
   
   const prompt = `
     당신은 전문적인 채용 컨설턴트입니다. 남이섬(나미나라공화국) 입사 지원자를 위해 자기소개서 초안을 작성해주세요.

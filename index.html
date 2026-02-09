@@ -10,20 +10,21 @@
     <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
     <style>
         body {
-            font-family: 'Noto+Sans+KR', sans-serif;
+            font-family: 'Noto Sans KR', sans-serif;
             background-color: #f8fafc;
         }
         @media print {
             .no-print { display: none !important; }
             .print-only { display: block !important; }
             body { background-color: white; }
-            .shadow-xl { shadow: none !important; }
+            .shadow-xl { box-shadow: none !important; }
         }
     </style>
 <script type="importmap">
 {
   "imports": {
     "react": "https://esm.sh/react@^19.2.4",
+    "react-dom": "https://esm.sh/react-dom@^19.2.4",
     "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
     "react/": "https://esm.sh/react@^19.2.4/",
     "@google/genai": "https://esm.sh/@google/genai@^1.40.0",
@@ -35,5 +36,7 @@
 </head>
 <body>
     <div id="root"></div>
+    <!-- index.tsx를 모듈로 로드하여 앱 실행 보장 -->
+    <script type="module" src="./index.tsx"></script>
 </body>
 </html>
