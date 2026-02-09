@@ -1,0 +1,7 @@
+{
+  "name": "남이 나라입사지원서-Phase 1 로컬완성",
+  "description": "A comprehensive digital conversion of the Nami Island job application form, featuring AI-assisted self-introduction drafting and a responsive UI.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
